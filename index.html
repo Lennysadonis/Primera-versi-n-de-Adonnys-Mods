@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Mods de GTA V creados por Adonnys."
+  >
+
+  <title>Adonnys Mods | GTA V</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+  <!-- =====================================================
+       ENCABEZADO
+  ====================================================== -->
+
+  <header class="site-header">
+
+    <div class="container header-content">
+
+      <a href="#inicio" class="logo">
+        <small>ADONNYS</small>
+        <strong>MODS</strong>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#inicio">Inicio</a>
+        <a href="#mods">Mods</a>
+        <a href="#informacion">Información</a>
+      </nav>
+
+      <a href="#mods" class="header-button">
+        Ver mods
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <main>
+
+    <!-- =====================================================
+         PORTADA PRINCIPAL GRANDE
+    ====================================================== -->
+
+    <section class="hero" id="inicio">
+
+      <img
+        class="hero-background"
+        src="assets/images/fotoPrinsipal.jpg"
+        alt="Portada principal de Adonnys Mods"
+        fetchpriority="high"
+      >
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-purple-glow"></div>
+
+      <div class="container hero-content">
+
+        <p class="hero-label">
+          MODIFICACIONES PARA GTA V
+        </p>
+
+        <h1>
+          Lleva tu experiencia
+          <span>más allá.</span>
+        </h1>
+
+        <p class="hero-description">
+          Mods personales para GTA V Story Mode, creados para
+          mejorar la jugabilidad, la inteligencia artificial
+          y la experiencia dentro de Los Santos.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#mods" class="button button-primary">
+            Explorar mods
+          </a>
+
+          <a href="#informacion" class="button button-secondary">
+            Conocer el proyecto
+          </a>
+
+        </div>
+
+        <div class="hero-information">
+
+          <div>
+            <strong id="mods-count">0</strong>
+            <span>Mods publicados</span>
+          </div>
+
+          <div>
+            <strong>100%</strong>
+            <span>Descarga directa</span>
+          </div>
+
+          <div>
+            <strong>Story</strong>
+            <span>Modo historia</span>
+          </div>
+
+        </div>
+
+      </div>
+
+      <a href="#mods" class="scroll-indicator">
+        <span>Explorar</span>
+        <i></i>
+      </a>
+
+    </section>
+
+
+    <!-- =====================================================
+         CATÁLOGO
+    ====================================================== -->
+
+    <section class="catalog-section" id="mods">
+
+      <div class="container">
+
+        <div class="section-header">
+
+          <div>
+            <p class="section-label">CATÁLOGO</p>
+            <h2>Mods disponibles</h2>
+          </div>
+
+          <p>
+            Explora las modificaciones publicadas y entra en
+            sus detalles para conocer todas sus funciones.
+          </p>
+
+        </div>
+
+
+        <div class="catalog-toolbar" id="catalog-toolbar">
+
+          <label class="search-box">
+
+            <span>⌕</span>
+
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Buscar un mod..."
+              autocomplete="off"
+            >
+
+          </label>
+
+          <div
+            class="category-filters"
+            id="category-filters"
+          ></div>
+
+        </div>
+
+
+        <div
+          class="mods-grid"
+          id="mods-grid"
+          aria-live="polite"
+        ></div>
+
+
+        <div
+          class="empty-state"
+          id="empty-state"
+          hidden
+        >
+
+          <div class="empty-logo">V</div>
+
+          <h3 id="empty-title">
+            Todavía no hay mods publicados
+          </h3>
+
+          <p id="empty-description">
+            Los nuevos mods aparecerán automáticamente aquí.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INFORMACIÓN
+    ====================================================== -->
+
+    <section class="information-section" id="informacion">
+
+      <div class="container information-grid">
+
+        <div class="information-copy">
+
+          <p class="section-label">
+            ADONNYS MODS
+          </p>
+
+          <h2>
+            Mods organizados y fáciles de actualizar
+          </h2>
+
+          <p>
+            Cada modificación tiene sus propias carpetas numeradas
+            para imágenes, descargas y detalles. De esta forma los
+            archivos nunca se mezclan entre diferentes proyectos.
+          </p>
+
+        </div>
+
+
+        <div class="folder-example">
+
+          <div class="folder-line">
+            <span>01</span>
+
+            <div>
+              <strong>1_images</strong>
+              <p>Portada y capturas del primer mod.</p>
+            </div>
+          </div>
+
+          <div class="folder-line">
+            <span>02</span>
+
+            <div>
+              <strong>1_downloads</strong>
+              <p>ZIP o RAR descargable del primer mod.</p>
+            </div>
+          </div>
+
+          <div class="folder-line">
+            <span>03</span>
+
+            <div>
+              <strong>1_detalles</strong>
+              <p>Página y descripción completa del primer mod.</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       PIE DE PÁGINA
+  ====================================================== -->
+
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div>
+        <strong>ADONNYS MODS</strong>
+
+        <span>
+          Modificaciones personales para GTA V.
+        </span>
+      </div>
+
+      <p>
+        Diseñado para GTA V Story Mode.
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <script src="js/mods.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Detalles y descarga de Sentinel Squad para GTA V."
+  >
+
+  <title>Sentinel Squad | Adonnys Mods</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Permanent+Marker&display=swap"
+    rel="stylesheet"
+  >
+
+  <!--
+    Desde 1_detalles debemos retroceder dos carpetas
+    para encontrar css/styles.css.
+  -->
+  <link
+    rel="stylesheet"
+    href="../../css/styles.css"
+  >
+</head>
+
+<body class="details-page">
+
+  <!-- =====================================================
+       ENCABEZADO
+  ====================================================== -->
+
+  <header class="site-header">
+
+    <div class="container header-content">
+
+      <a href="../../index.html" class="logo">
+        <small>ADONNYS</small>
+        <strong>MODS</strong>
+      </a>
+
+      <nav class="main-nav">
+
+        <a href="../../index.html">
+          Inicio
+        </a>
+
+        <a href="../../index.html#mods">
+          Todos los mods
+        </a>
+
+        <a href="#descripcion">
+          Descripción
+        </a>
+
+      </nav>
+
+      <a
+        href="../1_downloads/Sentinel-Squad.zip"
+        class="header-button"
+        download
+      >
+        Descargar
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <main class="details-main">
+
+    <!-- =====================================================
+         PORTADA DEL MOD
+    ====================================================== -->
+
+    <section class="details-header">
+
+      <div class="details-cover">
+
+        <img
+          id="details-cover-image"
+          src="../1_images/portada.jpg"
+          alt="Portada de Sentinel Squad"
+        >
+
+      </div>
+
+
+      <div class="container details-title-section">
+
+        <p class="details-label">
+          SCRIPT .NET PARA GTA V
+        </p>
+
+        <h1>
+          Sentinel Squad
+        </h1>
+
+        <p class="details-subtitle">
+          Realistic Bodyguard AI [.NET]
+        </p>
+
+
+        <div class="details-actions">
+
+          <a
+            href="../1_downloads/Sentinel-Squad.zip"
+            class="button button-primary"
+            download
+          >
+            Descargar Sentinel Squad
+          </a>
+
+          <a
+            href="../../index.html#mods"
+            class="button button-secondary"
+          >
+            Volver al catálogo
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         INFORMACIÓN RÁPIDA
+    ====================================================== -->
+
+    <section class="container">
+
+      <div class="details-summary">
+
+        <div class="summary-card">
+          <span>Versión</span>
+          <strong>1.0</strong>
+        </div>
+
+        <div class="summary-card">
+          <span>Categoría</span>
+          <strong>Scripts .NET</strong>
+        </div>
+
+        <div class="summary-card">
+          <span>Plataforma</span>
+          <strong>GTA V PC</strong>
+        </div>
+
+        <div class="summary-card">
+          <span>Autor</span>
+          <strong>adonnys_Z_19</strong>
+        </div>
+
+      </div>
+
+
+      <!-- ===================================================
+           TEXTO DE DETALLES
+
+           El contenido se carga desde contenido.html.
+      ==================================================== -->
+
+      <article
+        class="details-content"
+        id="descripcion"
+      >
+
+        <p class="details-loading">
+          Cargando información del mod...
+        </p>
+
+      </article>
+
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+
+    <div class="container footer-content">
+
+      <div>
+        <strong>ADONNYS MODS</strong>
+
+        <span>
+          Modificaciones personales para GTA V.
+        </span>
+      </div>
+
+      <p>
+        Sentinel Squad · GTA V Story Mode
+      </p>
+
+    </div>
+
+  </footer>
+
+
+  <script>
+
+    /*
+      =======================================================
+      CARGAR EL ARCHIVO DE DESCRIPCIÓN
+      =======================================================
+
+      El contenido completo se encuentra en:
+
+      mods/1_detalles/contenido.html
+    */
+
+    const detailsContainer =
+      document.getElementById("descripcion");
+
+    fetch("contenido.html")
+
+      .then((response) => {
+
+        if (!response.ok) {
+
+          throw new Error(
+            "No se pudo cargar contenido.html"
+          );
+
+        }
+
+        return response.text();
+
+      })
+
+      .then((html) => {
+
+        /*
+          Convertimos la línea de guiones de la descripción
+          en una separación visual.
+        */
+
+        const formattedHTML =
+          html.replace(
+            /-{20,}/g,
+            "<hr>"
+          );
+
+        detailsContainer.innerHTML =
+          formattedHTML;
+
+      })
+
+      .catch((error) => {
+
+        console.error(error);
+
+        detailsContainer.innerHTML = `
+          <b>No se pudo cargar la descripción</b>
+
+          <p>
+            Comprueba que exista el archivo
+            <strong>contenido.html</strong>
+            dentro de la carpeta
+            <strong>mods/1_detalles</strong>.
+          </p>
+        `;
+
+      });
+
+
+    /*
+      Si no existe todavía la portada del mod,
+      evitamos mostrar el icono de imagen rota.
+    */
+
+    const coverImage =
+      document.getElementById(
+        "details-cover-image"
+      );
+
+    coverImage.addEventListener(
+      "error",
+      () => {
+
+        coverImage.style.display = "none";
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
